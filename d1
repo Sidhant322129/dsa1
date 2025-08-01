@@ -1,0 +1,249 @@
+echo "Enter a number"
+read num
+rev=0
+
+while [ $num -gt 0 ]
+do
+    rem=expr $num % 10
+    rev=expr $rev \* 10 + $rem
+    num=expr $num / 10
+done
+
+echo "Reverse of the number is $rev
+
+#!/bin/bash
+
+echo "Enter basic salary:"
+read bs
+
+# Calculate DA (52% of basic)
+da=echo "scale=2; 0.52 * $bs" | bc
+
+# Calculate HRA (15% of basic)
+hra=echo "scale=2; 0.15 * $bs" | bc
+
+# Calculate PF (12% of (basic + DA))
+pf=echo "scale=2; 0.12 * ($bs + $da)" | bc
+
+# Calculate Gross Salary: BASIC + DA + HRA + PF
+gs=echo "scale=2; $bs + $da + $hra + $pf" | bc
+
+# Calculate Take Home Salary: BASIC + DA + HRA - PF
+ths=echo "scale=2; $bs + $da + $hra - $pf" | bc
+
+# Output results
+echo "Gross salary is $gs"
+echo "Take home salary is $ths"
+
+#!/bin/bash
+
+read l
+
+# Count vowels
+v=echo $l | tr -cd '[a-zA-Z]' | tr -cd 'aeiouAEIOU' | wc -c
+
+# Count consonants
+c=echo $l | tr -cd '[a-zA-Z]' | tr -d 'aeiouAEIOU' | wc -c
+
+echo "No. of vowels: $v"
+echo "No. of consonants: $c"
+
+
+
+f="marks.txt"
+i=1
+
+while read line
+do
+  m=$line  # Store marks from line into variable m
+
+  if [ $m -lt 40 ]; then
+    echo "Student $i : Marks = $m → Grade: F"
+
+  elif [ $m -lt 50 ]; then
+    echo "Student $i : Marks = $m → Grade: D"
+
+  elif [ $m -lt 60 ]; then
+    echo "Student $i : Marks = $m → Grade: C"
+
+  elif [ $m -lt 70 ]; then
+    echo "Student $i : Marks = $m → Grade: B"
+
+  elif [ $m -lt 80 ]; then
+    echo "Student $i : Marks = $m → Grade: A"
+
+  elif [ $m -lt 90 ]; then
+    echo "Student $i : Marks = $m → Grade: E"
+
+  elif [ $m -le 100 ]; then
+    echo "Student $i : Marks = $m → Grade: O"
+
+  else
+    echo "Student $i : Marks = $m → Grade: Invalid"
+
+  fi
+
+  i=expr $i + 1  # Move to next student
+
+done < $f
+
+
+#!/bin/bash
+
+read -p "Enter number of lines: " n
+
+for (( i=1; i<=n; i++ ))
+do
+  # Print spaces
+  for (( j=i; j<n; j++ ))
+  do
+    echo -n " "
+  done
+
+  # Print stars
+  for (( k=1; k<=(2*i-1); k++ ))
+  do
+    echo -n "*"
+  done
+
+  # Move to next line
+  echo
+done
+
+
+#!/bin/bash
+
+echo "Enter a number : "
+read n
+
+i=1
+while [ $i -le $n ]
+do
+  # Print spaces
+  j=$i
+  while [ $j -lt $n ]
+  do
+    echo -n " "
+    j=$((j + 1))
+  done
+
+  # Print stars
+  k=1
+  while [ $k -le $((2 * i - 1)) ]
+  do
+    echo -n "*"
+    k=$((k + 1))
+  done
+
+  # Move to next line
+  echo
+
+  i=$((i + 1))
+done
+
+
+#!/bin/bash
+
+echo "Enter first number:"
+read a
+echo "Enter second number:"
+read b
+
+echo "Choose operation:"
+echo "1. Addition"
+echo "2. Subtraction"
+echo "3. Multiplication"
+echo "4. Division"
+read choice
+
+case $choice in
+  1)
+    result=expr $a + $b
+    echo "Result = $result"
+    ;;
+  2)
+    result=expr $a - $b
+    echo "Result = $result"
+    ;;
+  3)
+    result=expr $a \* $b
+    echo "Result = $result"
+    ;;
+  4)
+    if [ $b -ne 0 ]
+    then
+      result=echo "scale=2; $a / $b" | bc
+      echo "Result = $result"
+    else
+      echo "Division by zero not allowed!"
+    fi
+    ;;
+  *)
+    echo "Invalid choice"
+    ;;
+esac
+
+
+echo "Enter a number:"
+read n1
+
+echo "Enter another number:"
+read n2
+
+if [ "$n2" -eq 0 ]; then
+    echo "Division by zero is not allowed!"
+else
+    result=expr $n1 / $n2
+    echo "Result of division: $result"
+fi
+
+#!/bin/bash
+
+# Read number from user
+read -p "Enter a number: " num
+
+# Prime numbers must be greater than 1
+if [ $num -le 1 ]; then
+    echo "Not a prime number"
+    exit
+fi
+
+# Initialize variables
+i=2
+flag=0
+
+# Loop from 2 to num-1
+while [ $i -lt $num ]
+do
+    # If num is divisible by i, it's not prime
+    if [ expr $num % $i -eq 0 ]; then
+        flag=1
+        break
+    fi
+    i=expr $i + 1
+done
+
+# Output result
+if [ $flag -eq 1 ]; then
+    echo "$num is Not a prime number"
+else
+    echo "$num is a Prime number"
+fi
+
+
+#!/bin/bash
+
+echo "Enter first number:"
+read a
+echo "Enter second number:"
+read b
+
+x=expr $a % $b
+y=expr $b % $a
+
+if [ $x -ne 0 ] && [ $y -ne 0 ]
+then
+    echo "The numbers are coprime"
+else
+    echo "The numbers are not coprime"
+fi
