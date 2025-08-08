@@ -247,3 +247,104 @@ then
 else
     echo "The numbers are not coprime"
 fi
+----------------------------------------------------------------
+cd ~
+pwd
+ls -a
+# We got some files which are hidden.
+gedit .bash_history
+tail -20 .bash_history
+
+-----------------------
+read uname                              
+who | grep $uname > /dev/null  
+if [ $? -eq 0 ]                      
+then
+    echo "Valid user"                   
+else
+    echo "Invalid user"                
+fi
+------------
+find . -type f -mtime +14
+--------
+ls -l | grep '^-' | grep 'Nov'
+-------
+#!/bin/bash
+
+# Step 1: List all files with detailed info, extract size and name, sort in descending order
+# 'ls -l' shows details, 'tr -s' removes extra spaces, 'cut' gets size and name (fields 5 and 9)
+ls -l | tr -s ' ' | cut -d ' ' -f5,9 | sort -nr > temp
+
+count=0  # Initialize counter for files larger than 500 bytes
+
+# Step 2: Read the sorted data from temp file line by line
+while read x
+do
+    # Extract size (1st field)
+    size=`echo $x | cut -d ' ' -f1`
+    
+    # Check if size is greater than or equal to 500 bytes
+    if [ $size -ge 500 ]
+    then
+        # Extract and print filename (2nd field)
+        echo $x | cut -d ' ' -f2
+        
+        # Increment the count
+        count=`expr $count + 1`
+    fi
+done < temp  # Redirect input to while loop from file temp
+
+# Step 3: Display total number of files larger than 500 bytes
+echo "Total files > 500 bytes: $count"
+
+# Step 4: Clean up temporary file
+rm -f temp
+-------------------------------------------
+# Display header
+echo "Files with read, write, and execute permissions for user:"
+echo "----------------------------------------------------------"
+
+# Loop through all files in current directory
+for file in *
+do
+    # Check if it is a regular file and the user has r, w, x permissions
+    if [ -f "$file" ] && [ -r "$file" ] && [ -w "$file" ] && [ -x "$file" ]
+    then
+        echo "$file"
+    fi
+done
+------------------------
+# Get current hour (24-hour format) - note original has incorrect syntax
+hr=$(date +%H)  # Correct way to get hour, original has "date + '6H'" which is wrong
+
+echo "$hr"  # Print the hour for debugging
+
+# Check time and display appropriate greeting
+if [ $hr -ge 6 -a $hr -lt 12 ]  # If hour is between 6 (inclusive) and 12 (exclusive)
+then
+    echo "Good Morning"
+elif [ $hr -ge 12 -a $hr -le 18 ]  # If hour is between 12 (inclusive) and 18 (inclusive)
+then
+    echo "Good Afternoon"
+else  # All other times (evening/night)
+    echo "Good Night"
+fi  # End if statement (original has "if" which is incorrect)
+------------------------------
+# Get current hour (24-hour format) - note original has incorrect syntax
+hr=$(date +%H)  # Correct way to get hour, original has "date + '6H'" which is wrong
+
+echo "$hr"  # Print the hour for debugging
+
+# Check time and display appropriate greeting
+if [ $hr -ge 6 -a $hr -lt 12 ]  # If hour is between 6 (inclusive) and 12 (exclusive)
+then
+    echo "Good Morning"
+elif [ $hr -ge 12 -a $hr -le 18 ]  # If hour is between 12 (inclusive) and 18 (inclusive)
+then
+    echo "Good Afternoon"
+else  # All other times (evening/night)
+    echo "Good Night"
+fi  # End if statement (original has "if" which is incorrect)
+--------x-----------------
+
+
